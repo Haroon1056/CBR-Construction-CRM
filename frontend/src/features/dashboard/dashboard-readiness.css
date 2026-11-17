@@ -1,0 +1,28 @@
+/* Module 1A: local styles only; preserve the approved fixed dashboard grid. */
+.cbr-real-setup .cbr-dash-status {
+  color: #55667f;
+  padding: 10px 2px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.cbr-real-setup .cbr-dash-retry {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  align-self: flex-start;
+  padding: 7px 10px;
+  background: #f3f7ff;
+  color: #093a8d;
+  border: 1px solid #dbe5f7;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.cbr-real-setup {
+  overflow-y: auto;
+  justify-content: flex-start;
+}
+.cbr-real-setup > div,
+.cbr-real-setup > a {
+  flex: 0 0 auto;
+}

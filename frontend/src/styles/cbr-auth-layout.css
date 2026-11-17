@@ -1,0 +1,268 @@
+/* CBR Construction & Restoration — Module 0 login/registration/recovery visual update.
+ * Import this AFTER crm-shell.css and cbr-brand-theme.css.
+ * Desktop card follows the supplied RoofPro reference, with CBR logo colors.
+ * No authentication logic, buttons, tokens, cookies, or API routes are changed.
+ */
+
+.cbr-auth-page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(14px, 3.7vh, 58px) clamp(14px, 4.3vw, 68px);
+  background: radial-gradient(ellipse at 0 100%, #e4edf9 0%, transparent 52%),
+              linear-gradient(142deg, #ecf2fa 0%, #f5f8fc 60%, #e9f1fb 100%);
+}
+
+.cbr-auth-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+  width: min(100%, 1440px);
+  height: 100%;
+  min-height: 0;
+  max-height: 940px;
+  border: 1px solid rgba(216, 225, 238, .8);
+  border-radius: clamp(16px, 1.8vw, 25px);
+  background: #fff;
+  box-shadow: 0 22px 70px rgba(18, 41, 77, .14);
+  overflow: hidden;
+}
+
+.cbr-auth-frame .auth-background {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 100% 50%, #254c7d 0%, transparent 62%),
+              linear-gradient(152deg, #06182e 4%, #163e70 53%, #092644 100%);
+  padding: clamp(24px, 3.8vw, 72px);
+  color: #fff;
+}
+
+/* The bundled asset is only the architectural photo, with no UI copied into it. */
+.cbr-auth-frame .auth-background::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 42% 0 0;
+  background-image: url('/brand/cbr-auth-roof.jpg');
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.7) 22%, #000 38%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.7) 22%, #000 38%);
+}
+.cbr-auth-frame .auth-background::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(2,16,37,.17) 0%, rgba(1,17,36,.14) 43%, rgba(0,8,22,.32) 78%, rgba(0,8,22,.50) 100%);
+}
+/* Remove the old line-art building overlay; the new hero is photographic. */
+.cbr-auth-frame .auth-background > .pointer-events-none { display: none; }
+.cbr-auth-frame .auth-background > .relative { z-index: 1; }
+.cbr-auth-frame .auth-background > div:last-child { z-index: 1; }
+
+.cbr-auth-frame .auth-background img {
+  object-fit: contain;
+  background: transparent;
+}
+.cbr-auth-frame .auth-background h1 {
+  font-size: clamp(36px, 3.2vw, 54px);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+  font-weight: 800;
+  max-width: 510px;
+}
+.cbr-auth-frame .auth-background h1 span { color: #ff5262; }
+.cbr-auth-frame .auth-background p {
+  max-width: 430px;
+  color: #e6effd;
+  line-height: 1.65;
+}
+.cbr-auth-frame .auth-background .mt-8.grid {
+  gap: clamp(9px, 1.3vh, 16px);
+}
+.cbr-auth-frame .auth-background .mt-8.grid > div {
+  width: fit-content;
+  padding: 5px 11px 5px 7px;
+  border-radius: 9px;
+  background: rgba(5, 27, 56, .31);
+  backdrop-filter: blur(3px);
+}
+.cbr-auth-frame .auth-background .mt-8.grid svg { color: #ff6774; }
+
+.cbr-auth-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: clamp(20px, 3vw, 58px);
+  overflow: hidden;
+  background: rgba(255,255,255,.995);
+}
+.cbr-auth-form-inner {
+  width: 100%;
+  max-width: 470px;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.cbr-auth-form-inner::-webkit-scrollbar { display: none; }
+.cbr-auth-form-inner > .mb-8 { margin-bottom: clamp(14px, 3vh, 34px); }
+.cbr-auth-form-inner h2 {
+  font-size: clamp(27px, 2.5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  color: #0b1d3c;
+}
+.cbr-auth-form-inner .auth-field {
+  height: 52px;
+  width: 100%;
+  border: 1px solid #d7e2f1;
+  border-radius: 11px;
+  background: #fff;
+  color: #162942;
+  box-shadow: 0 1px 1px rgba(15, 36, 67, .012);
+  font-size: 14px;
+}
+.cbr-auth-form-inner .auth-field:focus {
+  border-color: #174caa;
+  outline: 2px solid rgba(24, 86, 190, .13);
+  outline-offset: 0;
+}
+.cbr-auth-form-inner label { color: #122a48; }
+.cbr-auth-form-inner form button[type='submit'] {
+  background: linear-gradient(95deg, #c91022 0%, #e01b2b 100%);
+  box-shadow: 0 9px 17px rgba(203, 16, 32, .12);
+}
+.cbr-auth-form-inner form button[type='submit']:hover:not(:disabled) {
+  background: #a90a18;
+}
+.cbr-auth-form-inner :is(a,button):focus-visible {
+  outline: 3px solid #8eb6ff;
+  outline-offset: 3px;
+}
+
+/* At shorter desktop sizes, the *outer page* stays fixed. Long forms can
+ * scroll only inside the right panel, so all fields remain reachable. */
+@media (min-width: 1024px) and (max-height: 790px) {
+  .cbr-auth-page { padding-top: 14px; padding-bottom: 14px; }
+  .cbr-auth-frame .auth-background { padding: 26px 35px; }
+  .cbr-auth-frame .auth-background h1 { font-size: clamp(30px, 3vw, 39px); margin-top: 14px; }
+  .cbr-auth-frame .auth-background p { margin-top: 11px; font-size: 13px; line-height: 1.5; }
+  .cbr-auth-frame .auth-background .mt-8.grid { margin-top: 15px; gap: 6px; }
+  .cbr-auth-frame .auth-background .mt-8.grid > div { font-size: 12px; padding-top: 3px; padding-bottom: 3px; }
+  .cbr-auth-frame .auth-background > div:last-child { font-size: 10px; }
+  .cbr-auth-content { padding: 18px 34px; }
+  .cbr-auth-form-inner > .mb-8 { margin-bottom: 12px; }
+  .cbr-auth-form-inner > .mb-8 h2 { font-size: 29px; }
+  .cbr-auth-form-inner > .mb-8 p { margin-top: 5px; line-height: 1.45; }
+  .cbr-auth-form-inner form.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 10px; }
+  .cbr-auth-form-inner .auth-field { height: 44px; }
+  .cbr-auth-form-inner form button[type='submit'] { height: 44px; }
+  .cbr-auth-form-inner .my-6 { margin-top: 12px; margin-bottom: 12px; }
+  .cbr-auth-form-inner .mt-7 { margin-top: 13px; }
+  .cbr-auth-form-inner .mt-8 { margin-top: 12px; }
+  .cbr-auth-form-inner .pt-5 { padding-top: 10px; }
+}
+
+@media (min-width: 1024px) and (max-height: 640px) {
+  .cbr-auth-frame .auth-background p { font-size: 12px; }
+  .cbr-auth-frame .auth-background h1 { font-size: 31px; }
+  .cbr-auth-frame .auth-background .mt-8.grid > div { font-size: 11px; }
+  .cbr-auth-frame .auth-background > div:last-child { display:none; }
+  .cbr-auth-form-inner > .mb-8 .mb-3 { display: none; }
+  .cbr-auth-form-inner h2 { font-size: 27px; }
+}
+
+/* On tablets and phones the photograph is hidden for readability and the
+ * recovery/registration forms may scroll naturally. */
+@media (max-width: 1023px) {
+  .cbr-auth-page {
+    position: relative;
+    display: block;
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+    padding: 14px;
+  }
+  .cbr-auth-frame {
+    display: block;
+    width: min(100%, 650px);
+    height: auto;
+    min-height: calc(100dvh - 28px);
+    max-height: none;
+    margin: auto;
+    border-radius: 19px;
+  }
+  .cbr-auth-frame .auth-background { display: none; }
+  .cbr-auth-content {
+    min-height: calc(100dvh - 28px);
+    height: auto;
+    overflow: visible;
+    padding: 34px clamp(20px, 6vw, 55px);
+  }
+  .cbr-auth-form-inner { max-height: none; overflow: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cbr-auth-form-inner *, .cbr-auth-frame * { scroll-behavior: auto; }
+}
+
+/* Final QA polish — keep the registration CTA reachable on short desktops.
+ * The registration form is taller than the 635px viewport; the white form
+ * column scrolls internally rather than clipping the last fields/buttons.
+ * The attribute selector comes from the existing company-name form field.
+ */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .cbr-auth-content:has(input[autocomplete="organization"]) {
+    align-items: stretch;
+  }
+  .cbr-auth-content:has(input[autocomplete="organization"]) .cbr-auth-form-inner {
+    box-sizing: border-box;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 4px 13px 30px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #aabbd3 transparent;
+  }
+  .cbr-auth-content:has(input[autocomplete="organization"]) .cbr-auth-form-inner::-webkit-scrollbar {
+    display: block;
+    width: 7px;
+  }
+  .cbr-auth-content:has(input[autocomplete="organization"]) .cbr-auth-form-inner::-webkit-scrollbar-thumb {
+    background: #b7c4d6;
+    border-radius: 999px;
+  }
+}
+
+/* In the existing recovery component the mobile hero is hidden, so align
+ * the remaining logo and recovery form near the top like the Login page. */
+@media (max-width: 1023px) {
+  .cbr-auth-frame:has(.cbr-auth-recovery-hero) .cbr-auth-content {
+    align-items: flex-start;
+  }
+}

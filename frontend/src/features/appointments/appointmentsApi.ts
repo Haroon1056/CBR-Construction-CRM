@@ -1,0 +1,10 @@
+import {api} from '../../lib/api';
+export type Appointment={id:string;kind:string;title:string;status:string;starts_at:string;ends_at:string;timezone:string;lead_id:string|null;customer_id:string|null;property_id:string|null;contact_name:string;contact_phone:string;contact_email:string;street:string;city:string;assignee_ids:string[];assignees:string[];notes:string;tags:string[];location_note:string;events:{id:string;action:string;detail:string;at:string}[]};
+export type Options={members:{id:string;name:string;role:string}[];customers:{id:string;name:string}[];leads:{id:string;name:string}[];properties:{id:string;customer_id:string;street:string;city:string}[]};
+export type AppointmentDraft={kind:string;title:string;starts_at:string;ends_at:string;timezone:string;lead_id:string|null;customer_id:string|null;property_id:string|null;assignee_ids:string[];notes:string;tags:string[];location_note:string};
+const config=(org:string)=>({headers:{'X-Organization-ID':org}});
+export async function listAppointments(org:string,from:string,to:string){const {data}=await api.get<{results:Appointment[],limited:boolean}>('/appointments/',{...config(org),params:{from,to}});return data;}
+export async function appointmentOptions(org:string){const {data}=await api.get<Options>('/appointments/options/',config(org));return data;}
+export async function appointmentSummary(org:string){const {data}=await api.get<{today:number;upcoming:number;completed:number;overdue:number}>('/appointments/summary/',config(org));return data;}
+export async function saveAppointment(org:string,payload:AppointmentDraft,id?:string){await api.get('/auth/csrf/');const {data}=id?await api.patch<{appointment:Appointment}>(`/appointments/${id}/`,payload,config(org)):await api.post<{appointment:Appointment}>('/appointments/',payload,config(org));return data.appointment;}
+export async function changeAppointmentStatus(org:string,id:string,status:string){await api.get('/auth/csrf/');const {data}=await api.post<{appointment:Appointment}>(`/appointments/${id}/status/`,{status},config(org));return data.appointment;}

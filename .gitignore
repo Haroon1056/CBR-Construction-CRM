@@ -1,0 +1,73 @@
+
+# Python / Django
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.pem
+*.key
+*.p12
+credentials.json
+client_secret*.json
+service-account*.json
+
+# Local databases and backups
+*.sqlite3
+*.sqlite3-journal
+*.sql
+*.dump
+*.backup
+*.bak
+
+# Private uploaded files
+media/
+private_media/
+uploads/
+user_uploads/
+
+# React / Vite
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Local CRM backups — never upload to GitHub
+backups/
+
+# Private CRM documents and customer uploads
+backend/private_lead_uploads/
+private_lead_uploads/
+
+# Historical development snapshots
+**/_backups/
+**/*.before-*
+**/*.before-*.txt
+
+# Temporary audit copies
+*.bak

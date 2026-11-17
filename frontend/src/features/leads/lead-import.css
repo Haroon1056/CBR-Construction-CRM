@@ -1,0 +1,29 @@
+/* Isolated Module 2D2 modal — preserves the accepted Dashboard and Leads styles. */
+.cbr-import-overlay {position:fixed;inset:0;z-index:1500;display:grid;place-items:center;background:rgba(6,17,38,.58);padding:16px}
+.cbr-import-modal {width:min(890px,100%);max-height:min(92vh,850px);min-height:300px;background:#fff;border:1px solid #dbe4ef;border-radius:12px;box-shadow:0 22px 80px #071c3959;display:flex;flex-direction:column;min-width:0;overflow:hidden;color:#142a4b;font:inherit}
+.cbr-import-header,.cbr-import-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;padding:14px 18px;border-bottom:1px solid #e4ebf4}
+.cbr-import-header h2{margin:0;display:flex;align-items:center;gap:9px;font-size:16px;font-weight:750;color:#102747}
+.cbr-import-header p,.cbr-import-section>p {font-size:11px;color:#6b809a;margin:4px 0 0}
+.cbr-import-icon{border:1px solid #e0e9f3;border-radius:6px;background:#fff;display:grid;place-items:center;height:30px;width:30px;cursor:pointer}
+.cbr-import-body{flex:1;min-height:0;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.cbr-import-upload{display:grid;justify-items:center;gap:4px;border:1px dashed #a4b8d4;border-radius:8px;padding:14px;color:#285eac;background:#f6faff;cursor:pointer;font-size:12px;position:relative}
+.cbr-import-upload small{font-size:10px;color:#71849f}
+.cbr-import-upload input{margin-top:8px;font-size:10px;max-width:260px}
+.cbr-import-section{border:1px solid #e1eaf5;border-radius:8px;padding:12px;background:#fff}
+.cbr-import-section h3{font-size:12px;font-weight:750;margin:0;color:#152d50}
+.cbr-import-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.cbr-import-fields label{display:grid;gap:4px;min-width:0;font-size:10px;color:#4d6485}
+.cbr-import-fields label b{color:#cf1023}
+.cbr-import-fields select{width:100%;min-width:0;min-height:32px;border:1px solid #dce5f1;border-radius:6px;background:#fff;color:#183350;font:inherit;padding:5px 8px}
+.cbr-import-counts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cbr-import-counts span{display:flex;align-items:center;gap:4px;border-radius:8px;background:#eff5ff;padding:7px 10px;font-size:11px;font-weight:650;color:#1d416e}
+.cbr-import-table-area{max-height:210px;overflow:auto;border:1px solid #e0e9f4;border-radius:6px}
+.cbr-import-table-area table{width:100%;border-collapse:collapse;font-size:11px;text-align:left}
+.cbr-import-table-area th{position:sticky;top:0;background:#f4f7fb;padding:7px 9px;color:#3f5a7c}
+.cbr-import-table-area td{padding:7px 9px;border-top:1px solid #e8eef7;vertical-align:top;overflow-wrap:anywhere}
+.cbr-import-status{text-transform:capitalize;font-weight:650}.cbr-import-status.valid{color:#0e8654}.cbr-import-status.duplicate{color:#ab6809}.cbr-import-status.invalid{color:#cc2539}
+.cbr-import-error,.cbr-import-hint{font-size:11px;margin:0}.cbr-import-error{display:flex;gap:6px;color:#b7152e;background:#fff1f3;border:1px solid #f0bdc8;border-radius:6px;padding:9px}.cbr-import-hint{color:#667e9e}
+.cbr-import-footer{justify-content:flex-end;border-top:1px solid #e4ebf4;border-bottom:0}
+.cbr-import-footer button{min-height:32px;font-size:11px;padding:5px 13px}
+@media(max-width:700px){.cbr-import-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.cbr-import-overlay{padding:6px}.cbr-import-modal{max-height:96vh}.cbr-import-header,.cbr-import-footer{padding:10px}}
+@media(max-width:440px){.cbr-import-fields{grid-template-columns:1fr}.cbr-import-footer{flex-wrap:wrap}}

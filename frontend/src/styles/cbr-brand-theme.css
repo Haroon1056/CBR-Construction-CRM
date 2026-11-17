@@ -1,0 +1,235 @@
+/*
+ * CBR Construction & Restoration — official logo brand theme
+ * Module 0 visual refinement. Import AFTER crm-shell.css in src/App.tsx.
+ * Brand: logo red + royal blue + black + white. No backend changes.
+ * Desktop: viewport-constrained shell; sidebar list adapts to short screens.
+ */
+
+:root {
+  --cbr-sidebar: #070e1b;
+  --cbr-sidebar-lighter: #10264b;
+  --cbr-red: #c80e1b;
+  --cbr-red-bright: #e21b29;
+  --cbr-red-hover: #a70e18;
+  --cbr-red-soft: #fff0f1;
+  --cbr-blue: #093a8d;
+  --cbr-blue-hover: #062b69;
+  --cbr-blue-soft: #eaf1fc;
+  --cbr-ink: #101e35;
+  --cbr-muted: #61718a;
+  --cbr-workspace: #f3f6fa;
+  --cbr-border: #e4eaf2;
+  /* Backward compatible variable: older Module 0 components use this. */
+  --cbr-orange: var(--cbr-red);
+}
+
+/* Overall shell geometry remains fixed on desktop, mobile scrolls naturally. */
+.cbr-app-shell {
+  background: var(--cbr-workspace);
+  color: var(--cbr-ink);
+}
+.cbr-header {
+  border-bottom-color: var(--cbr-border);
+  background: #fff;
+}
+.cbr-workspace-main--dashboard {
+  background: var(--cbr-workspace);
+}
+
+/* Original dashboard's dark rich sidebar, now coordinated with CBR's logo. */
+.cbr-sidebar {
+  background: linear-gradient(148deg, #070d18 0%, #091933 46%, #10305a 100%);
+  color: #f1f5fc;
+  box-shadow: inset -1px 0 0 rgba(255,255,255,.055);
+}
+.cbr-brand {
+  color: #fff;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.cbr-brand-roof {
+  display: block;
+  object-fit: contain;
+  max-width: 100%;
+  /* Image is a *transparent* PNG: never surround it with a white tile. */
+  background: transparent;
+}
+.cbr-brand strong { color: #fff; }
+.cbr-brand strong span { color: #f03843; }
+.cbr-brand small { color: #c5d6ed; }
+
+/* Fixed account navigation + scrolling middle, but without a visible track. */
+.cbr-nav-scroll {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* older Edge */
+  overscroll-behavior-y: contain;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0;
+}
+.cbr-nav-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.cbr-nav-scroll::-webkit-scrollbar-thumb { background: transparent; }
+.cbr-nav-link {
+  color: #eff5ff;
+  border-radius: 8px;
+}
+.cbr-nav-link svg { color: #d0dced; }
+.cbr-nav-link[href]:hover {
+  color: #fff;
+  background: rgba(72, 119, 182, .20);
+}
+.cbr-nav-link.active,
+.cbr-nav-link.active:hover {
+  color: #fff;
+  background: linear-gradient(95deg, #bb0b19, #e51a26);
+  box-shadow: 0 4px 11px rgba(4, 8, 20, .20);
+}
+.cbr-nav-link.active svg { color: #fff; }
+.cbr-nav-link:focus-visible,
+.cbr-account-trigger:focus-visible,
+.cbr-dashboard-cta:focus-visible,
+.cbr-brand:focus-visible {
+  outline: 2px solid #c2dbff;
+  outline-offset: -2px;
+}
+.cbr-nav-unavailable { color: #bdcfe4; }
+.cbr-nav-unavailable svg { color: #b3c9e2; }
+.cbr-nav-fixed,
+.cbr-company-footer { border-color: rgba(194,214,240,.16); }
+.cbr-company-footer { color: #cad8eb; }
+
+/* Header and account presentation. Existing real profile photo remains intact. */
+.cbr-header-search:focus-within { border-color: var(--cbr-blue); }
+.cbr-account-trigger:hover { color: var(--cbr-blue); }
+.cbr-account-meta strong { color: var(--cbr-ink); }
+.cbr-avatar {
+  background: var(--cbr-blue-soft);
+  border-color: #d7e1f1;
+  color: var(--cbr-blue);
+}
+.cbr-avatar img { object-fit: cover; }
+.cbr-account-dropdown a:hover,
+.cbr-account-dropdown button:hover { background: var(--cbr-blue-soft); }
+
+/* Brand-first dashboard accents; keep status greens for positive outcomes. */
+.cbr-dashboard-cta {
+  background: linear-gradient(100deg, #bd0d19, #e51d2b);
+  box-shadow: 0 4px 11px rgba(192,14,29,.16);
+}
+.cbr-dashboard-cta:hover { background: #a90f1c; }
+.cbr-kpi-card,
+.cbr-preview-panel {
+  border-color: #e6ebf2;
+  box-shadow: 0 3px 14px rgba(11, 24, 49, .04);
+}
+.cbr-kpi-icon.blue { color: #1048a2; background: #e6effe; }
+.cbr-kpi-icon.violet { color: #2349a0; background: #e7ecfe; }
+.cbr-kpi-icon.orange { color: #c80e1b; background: #ffedef; }
+.cbr-kpi-icon.rose { color: #d51a2c; background: #ffebee; }
+.cbr-preview-panel-head > span,
+.cbr-real-setup>a,
+.cbr-setup-link { color: var(--cbr-blue); }
+.cbr-preview-icon { background: var(--cbr-blue-soft); color: #1552a7; }
+.cbr-unavailable-symbol { color: #8aabdf; }
+.cbr-donut-empty { border-color: #e2e9f5; }
+.cbr-pipeline-stage.stage-2 .cbr-pipeline-stage-head {
+  background: #fff0f1; color: #b01c2b;
+}
+.cbr-pipeline-stage.stage-3 .cbr-pipeline-stage-head {
+  background: #ffe7eb; color: #be1930;
+}
+
+/* Module 0 account form buttons use logo blue; primary onboarding actions use red. */
+.cbr-workspace-main form button[type="submit"] {
+  background: var(--cbr-blue);
+  box-shadow: 0 2px 9px rgba(9,58,141,.10);
+}
+.cbr-workspace-main form button[type="submit"]:hover:not(:disabled) {
+  background: var(--cbr-blue-hover);
+}
+.cbr-workspace-main form input:focus-visible,
+.cbr-workspace-main form select:focus-visible {
+  border-color: var(--cbr-blue);
+  outline-color: #90b4ed;
+}
+/* Registration/login CTA inherits the same brand palette, outside the app shell. */
+.auth-background {
+  background: radial-gradient(circle at 86% 18%, #193c70 0%, transparent 40%),
+              linear-gradient(145deg, #090f20 0%, #0c2449 100%);
+}
+.auth-background h1 span { color: #fb626b; }
+.auth-background ~ section form button[type="submit"] {
+  background: var(--cbr-red);
+}
+.auth-background ~ section form button[type="submit"]:hover:not(:disabled) {
+  background: var(--cbr-red-hover);
+}
+
+/* Comfortable desktop reference: no page-level scroll at 1536x1024. */
+@media (min-width: 1024px) {
+  .cbr-app-shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .cbr-app-frame { min-height: 0; overflow: hidden; }
+  .cbr-workspace-main--dashboard { min-height: 0; overflow: hidden; }
+}
+
+/* Compact vertical density on smaller laptop displays, preserving full nav. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .cbr-sidebar { padding-top: 7px; padding-bottom: 8px; }
+  .cbr-brand { flex-basis: 89px; min-height: 89px; padding: 2px 2px 5px; }
+  .cbr-brand-roof { width: 136px; height: 48px; }
+  .cbr-brand strong { font-size: 15px; }
+  .cbr-brand small { font-size: 7.5px; margin-top: 2px; }
+  .cbr-nav-scroll { gap: 1px; }
+  .cbr-nav-link { min-height: 31px; flex-basis: 31px; font-size: 12px; gap: 10px; padding: 0 10px; }
+  .cbr-nav-link svg { width: 17px; height: 17px; flex-basis: 17px; }
+  .cbr-nav-fixed { padding-top: 6px; margin-top: 5px; gap: 2px; }
+  .cbr-company-footer { min-height: 29px; margin-top: 5px; padding: 6px 6px 0; font-size: 10px; }
+}
+
+/* 1365x637, like the supplied current screenshot: fit 16 menu rows comfortably. */
+@media (min-width: 1024px) and (max-height: 700px) {
+  .cbr-sidebar { padding: 5px 11px 6px; }
+  .cbr-brand { flex-basis: 73px; min-height: 73px; padding: 0 2px 2px; }
+  .cbr-brand-roof { width: 114px; height: 39px; }
+  .cbr-brand strong { font-size: 13px; letter-spacing: -.15px; }
+  .cbr-brand small { font-size: 7px; margin-top: 1px; }
+  .cbr-nav-scroll { gap: 0; }
+  .cbr-nav-link { min-height: 26px; flex-basis: 26px; font-size: 11.5px; gap: 9px; padding: 0 8px; border-radius: 6px; }
+  .cbr-nav-link svg { width: 16px; height: 16px; flex-basis: 16px; }
+  .cbr-nav-fixed { padding-top: 4px; margin-top: 3px; gap: 0; }
+  .cbr-company-footer { min-height: 27px; margin-top: 4px; padding: 4px 5px 0; font-size: 10px; }
+}
+
+/* Very short screens keep wheel/trackpad scrolling *inside* the navigation. */
+@media (min-width: 1024px) and (max-height: 520px) {
+  .cbr-brand { flex-basis: 62px; min-height: 62px; }
+  .cbr-brand-roof { height: 31px; width: 100px; }
+  .cbr-brand strong { font-size: 12px; }
+  .cbr-nav-link { min-height: 25px; flex-basis: 25px; }
+}
+
+/* Mobile/tablet keep usable 44px touch targets and natural vertical scrolling. */
+@media (max-width: 1023px) {
+  .cbr-mobile-topbar {
+    background: linear-gradient(110deg, #070d18, #102e55);
+  }
+  .cbr-mobile-drawer .cbr-nav-link {
+    flex-basis: 44px;
+    min-height: 44px;
+    font-size: 13px;
+    gap: 12px;
+  }
+  .cbr-mobile-drawer .cbr-brand { flex-basis: 103px; min-height: 103px; }
+  .cbr-mobile-drawer .cbr-brand-roof { height: 57px; width: 146px; }
+  .cbr-mobile-drawer .cbr-nav-scroll { overflow-y: auto; }
+  .cbr-app-shell { min-height: 100dvh; height: auto; overflow: visible; }
+  .cbr-workspace-main--dashboard { overflow: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cbr-nav-link, .cbr-dashboard-cta { transition: none; }
+}

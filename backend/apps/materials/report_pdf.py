@@ -1,0 +1,63 @@
+"""Professional printable procurement document, generated on demand (no public file URL)."""
+from io import BytesIO
+from decimal import Decimal
+from xml.sax.saxutils import escape
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import letter
+from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,LongTable,TableStyle
+from reportlab.lib.enums import TA_RIGHT
+from reportlab.lib.utils import simpleSplit
+
+
+def money(value):return f'${Decimal(value):,.2f}'
+def safe(value):return escape(str(value or ''))
+
+def order_pdf(order):
+    buffer=BytesIO()
+    # Branded header/footer stay in the print margins and never change financial data.
+    doc=SimpleDocTemplate(buffer,pagesize=letter,rightMargin=40,leftMargin=40,topMargin=62,bottomMargin=55,title=f'Purchase Order {order.number}')
+    styles=getSampleStyleSheet()
+    styles.add(ParagraphStyle(name='M12Head',parent=styles['Heading1'],fontSize=19,leading=24,textColor=colors.HexColor('#082451'),spaceAfter=12))
+    styles.add(ParagraphStyle(name='M12Body',parent=styles['Normal'],fontSize=9,leading=14,textColor=colors.HexColor('#18335c')))
+    styles.add(ParagraphStyle(name='M12Right',parent=styles['M12Body'],alignment=TA_RIGHT))
+    body=lambda s:Paragraph(safe(s),styles['M12Body'])
+    story=[Paragraph('PURCHASE ORDER',styles['M12Head']),Paragraph(f'<b>{safe(order.number)}</b> &nbsp;&nbsp; | &nbsp;&nbsp; {safe(order.get_status_display())}',styles['M12Body']),Spacer(1,16)]
+    info=[['Supplier',body(order.supplier.name),'Order Date',body(order.order_date)],['Contact',body(order.supplier.contact_name),'Expected Delivery',body(order.expected_date or '—')],['Phone',body(order.supplier.phone),'Ship To',body(order.ship_to)],['Address',body(order.supplier.address),'Project',body(order.project.title if order.project else 'Warehouse')]]
+    t=LongTable(info,colWidths=[68,155,94,203]);t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(0,-1),colors.HexColor('#eef3fb')),('BACKGROUND',(2,0),(2,-1),colors.HexColor('#eef3fb')),('BOTTOMPADDING',(0,0),(-1,-1),9)]));story.extend([t,Spacer(1,18)])
+    rows=[['SKU / Material','Qty','Unit','Unit price','Discount %','Tax %','Line total']]
+    for i in order.items.select_related('material').all():
+        net=i.quantity*i.unit_price*(1-i.discount_percent/100)*(1+i.tax_percent/100)
+        rows.append([body(f'{i.material.sku} - {i.material.name}'),str(i.quantity),i.material.unit,money(i.unit_price),str(i.discount_percent),str(i.tax_percent),money(net.quantize(Decimal('.01')))])
+    t=LongTable(rows,colWidths=[175,55,45,70,60,45,70],repeatRows=1,hAlign='LEFT')
+    t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#0a3a78')),('TEXTCOLOR',(0,0),(-1,0),colors.white),('FONTNAME',(0,0),(-1,0),'Helvetica-Bold'),('FONTSIZE',(0,0),(-1,-1),8),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),.3,colors.HexColor('#d9e1ed')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#f8faff')]),('TOPPADDING',(0,0),(-1,-1),8),('BOTTOMPADDING',(0,0),(-1,-1),8)]))
+    story.extend([t,Spacer(1,16)])
+    gross=sum((i.quantity*i.unit_price*(1-i.discount_percent/100)*(1+i.tax_percent/100) for i in order.items.all()),Decimal('0'))
+    total=gross-order.discount+order.shipping
+    total_table=LongTable([['Items + line tax',money(gross)],['Order discount',money(order.discount)],['Shipping',money(order.shipping)],['TOTAL',money(total)]],colWidths=[395,125],hAlign='RIGHT')
+    total_table.setStyle(TableStyle([('ALIGN',(1,0),(1,-1),'RIGHT'),('TOPPADDING',(0,0),(-1,-1),8),('BOTTOMPADDING',(0,0),(-1,-1),8),('LINEABOVE',(0,-1),(-1,-1),1,colors.HexColor('#0a3a78')),('TEXTCOLOR',(0,-1),(-1,-1),colors.HexColor('#075bd4')),('FONTNAME',(0,-1),(-1,-1),'Helvetica-Bold')]));story.append(total_table)
+    if order.notes:story.extend([Spacer(1,16),Paragraph('<b>Supplier Instructions</b>',styles['M12Body']),body(order.notes)])
+    story.extend([Spacer(1,20),Paragraph('This purchase order is not proof of payment or delivery.',styles['M12Body'])])
+    def decorate(canvas, current_doc):
+        canvas.saveState()
+        width,height=letter
+        navy=colors.HexColor('#082451')
+        red=colors.HexColor('#d60d32')
+        canvas.setFillColor(navy)
+        canvas.rect(0,height-7,width,7,stroke=0,fill=1)
+        canvas.setFillColor(red)
+        canvas.rect(0,height-7,145,7,stroke=0,fill=1)
+        canvas.setFont('Helvetica-Bold',9)
+        canvas.setFillColor(navy)
+        canvas.drawString(40,height-27,'CBR CONSTRUCTION & RESTORATION')
+        canvas.setFont('Helvetica',8)
+        canvas.setFillColor(colors.HexColor('#607391'))
+        canvas.drawRightString(width-40,height-27,'PROCUREMENT / PURCHASE ORDER')
+        canvas.setStrokeColor(colors.HexColor('#dce4ef'))
+        canvas.line(40,41,width-40,41)
+        canvas.setFont('Helvetica',8)
+        canvas.drawString(40,27,'Generated by CBR Construction CRM')
+        canvas.drawRightString(width-40,27,f'{safe(order.number)}  |  Page {current_doc.page}')
+        canvas.restoreState()
+    doc.build(story,onFirstPage=decorate,onLaterPages=decorate)
+    buffer.seek(0);return buffer

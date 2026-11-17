@@ -1,0 +1,21 @@
+/* CBR CRM — accessible search command menu; follows existing header styling */
+.cbr-gsearch{position:relative;min-width:230px;width:min(330px,32vw);flex-shrink:1;z-index:80}
+.cbr-gsearch-field{width:100%;display:flex;align-items:center;gap:7px;min-width:0;margin:0;cursor:text}
+.cbr-gsearch-field input{min-width:0;flex:1;outline:0;border:0;background:transparent;color:#152c4e;cursor:text}
+.cbr-gsearch-field input:focus{outline:none}
+.cbr-gsearch-active{border-color:#357cf3!important;box-shadow:0 0 0 3px #2d7bf41c}
+.cbr-gsearch-clear{flex:none;display:grid;place-items:center;background:transparent;border:0;color:#64748b;cursor:pointer;padding:2px}
+.cbr-gsearch-popover{position:absolute;top:calc(100% + 9px);right:0;width:min(450px,calc(100vw - 24px));max-height:min(520px,70vh);overflow-y:auto;background:#fff;border:1px solid #dbe5f4;border-radius:12px;box-shadow:0 16px 45px #102a4840;padding:7px;z-index:90;scrollbar-width:thin}
+.cbr-gsearch-heading{display:flex;justify-content:space-between;color:#778ca7;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.06em;padding:9px 10px}
+.cbr-gsearch-option{width:100%;display:flex;align-items:center;gap:10px;border:0;border-radius:7px;background:#fff;text-align:left;cursor:pointer;color:#1c4a86;padding:9px 10px;min-height:48px}
+.cbr-gsearch-option.selected,.cbr-gsearch-option:hover,.cbr-gsearch-option:focus-visible{background:#edf4ff;outline:0}
+.cbr-gsearch-option>svg{flex:none;color:#2678eb}
+.cbr-gsearch-option>span{display:flex;min-width:0;flex-direction:column;gap:3px}
+.cbr-gsearch-option strong{font-weight:700;font-size:12px;color:#152d4c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbr-gsearch-option small{font-size:10px;color:#73869d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbr-gsearch-hint{margin:5px;padding:9px 10px;color:#6b7e95;font-size:11px}
+.cbr-gsearch-error{padding:8px 10px;margin:5px;color:#a03b2b;background:#fff0ec;border-radius:6px;font-size:11px}
+.cbr-gsearch-footer{border-top:1px solid #ecf0f7;margin-top:5px;padding:9px 10px;display:flex;gap:13px;color:#8290a4;font-size:10px}
+.cbr-header,.cbr-header-right{overflow:visible}
+@media(max-width:850px){.cbr-gsearch{width:min(280px,40vw);min-width:150px}}
+@media(max-width:550px){.cbr-gsearch{min-width:0;width:150px}.cbr-shortcut{display:none}.cbr-gsearch-popover{position:fixed;top:58px;left:10px;right:10px;width:auto;max-height:65vh}}

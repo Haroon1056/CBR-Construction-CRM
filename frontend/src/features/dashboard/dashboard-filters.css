@@ -1,0 +1,41 @@
+/* Module 1B: scoped toolbar rules; no changes to global shell/grid sizes. */
+.cbr-dash-toolbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  min-width: 0;
+}
+.cbr-dash-period-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.cbr-dash-period-label { font-size: 11px; font-weight: 650; color: #556a86; }
+.cbr-dash-period-select,
+.cbr-dash-refresh {
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid #d9e4f1;
+  background: #fff;
+  color: #163960;
+  font-size: 11px;
+}
+.cbr-dash-period-select { max-width: 120px; padding: 0 6px; cursor: pointer; }
+.cbr-dash-refresh {
+  width: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.cbr-dash-refresh:hover:not(:disabled) { background: #edf4ff; }
+.cbr-dash-refresh:disabled { opacity: .5; cursor: not-allowed; }
+.cbr-dash-period-select:focus-visible,
+.cbr-dash-refresh:focus-visible { outline: 2px solid #2679de; outline-offset: 2px; }
+@media (max-width: 860px) {
+  .cbr-dash-toolbar-actions { flex-wrap: wrap; gap: 6px; }
+  .cbr-dash-period-label { display: none; }
+}

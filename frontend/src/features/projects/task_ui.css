@@ -1,0 +1,8 @@
+/* Module 10: task assignment and due-date editor */
+.m10-task-table { min-width: 690px; }
+.m10-task-table td { vertical-align: middle; }
+.m10-task-assignee { width: 100%; min-width: 145px; max-width: 230px; }
+.m10-task-date { width: 145px; max-width: 100%; min-height: 33px; border: 1px solid #d8e3f2; border-radius: 6px; background: #fff; color: #0d2040; padding: 4px 6px; font: inherit; font-size: 12px; }
+.m10-task-date:focus-visible, .m10-task-assignee:focus-visible { outline: 2px solid #2678e7; outline-offset: 2px; }
+.m10-task-schedule-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0 12px; font-size: 12px; color: #607391; }
+.m10-task-schedule-tools .m10-btn { white-space: nowrap; }

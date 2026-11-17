@@ -1,0 +1,1323 @@
+
+/* =========================================================
+   CBR CONSTRUCTION CRM
+   MODULE 8 — ESTIMATES
+   ========================================================= */
+
+.m8-page {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 20px;
+  background: #f4f7fc;
+  color: #102449;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.m8-page * {
+  box-sizing: border-box;
+}
+
+.m8-page button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid #d8e3f1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #16365e;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.m8-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.m8-page button:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.m8-page button:focus-visible,
+.m8-page input:focus-visible,
+.m8-page select:focus-visible,
+.m8-page textarea:focus-visible {
+  outline: 2px solid #4694ff;
+  outline-offset: 1px;
+}
+
+.m8-page .m8-primary {
+  color: #fff;
+  background: #cb0d27;
+  border-color: #cb0d27;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.m8-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.m8-header h1 {
+  margin: 5px 0;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  color: #0b1e43;
+}
+
+.m8-header p {
+  margin: 0;
+  color: #6d809e;
+  font-size: 12px;
+}
+
+.m8-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.m8-back {
+  border: 0 !important;
+  padding: 2px 0 !important;
+  background: transparent !important;
+  color: #1268d2 !important;
+}
+
+/* =========================================================
+   FORM CONTROLS
+   ========================================================= */
+
+.m8-page input,
+.m8-page select,
+.m8-page textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #d8e4f3;
+  border-radius: 6px;
+  background: #fff;
+  color: #173153;
+  font: inherit;
+}
+
+.m8-page label {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+  color: #4c6182;
+}
+
+.m8-page label input,
+.m8-page label select,
+.m8-page label textarea {
+  margin-top: 5px;
+}
+
+.m8-page textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.m8-page .m8-widebutton {
+  width: 100%;
+}
+
+/* =========================================================
+   ESTIMATES DIRECTORY
+   ========================================================= */
+
+.m8-listlayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 235px;
+  align-items: start;
+  gap: 12px;
+}
+
+.m8-listmain {
+  min-width: 0;
+}
+
+.m8-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.m8-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 74px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #dfe8f4;
+  border-radius: 9px;
+}
+
+.m8-stat svg {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  color: #1476ef;
+  background: #e8f2ff;
+  border-radius: 50%;
+}
+
+.m8-stat:nth-child(2) svg,
+.m8-stat:nth-child(4) svg {
+  color: #009f66;
+  background: #e5f8ee;
+}
+
+.m8-stat:nth-child(3) svg {
+  color: #8054dc;
+  background: #f1eaff;
+}
+
+.m8-stat:nth-child(5) svg {
+  color: #ce2443;
+  background: #fff0f1;
+}
+
+.m8-stat span {
+  display: block;
+  min-width: 0;
+  color: #647999;
+  font-size: 10px;
+}
+
+.m8-stat strong {
+  display: block;
+  margin-top: 3px;
+  color: #0b2247;
+  font-size: 19px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* Search and filters */
+
+.m8-toolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 10px;
+}
+
+.m8-toolbar > label.m8-search {
+  display: flex;
+  flex: 1 1 300px;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  min-width: 160px;
+  padding: 0 10px;
+  border: 1px solid #dce5f4;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.m8-toolbar > label.m8-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 10px 1px;
+  border: 0;
+  outline: 0;
+}
+
+.m8-toolbar > select {
+  flex: 0 0 158px;
+  max-width: 158px;
+}
+
+/* Table */
+
+.m8-table {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #dfe8f4;
+  border-radius: 9px;
+}
+
+.m8-table table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.m8-table th {
+  white-space: nowrap;
+  padding: 11px 8px;
+  background: #f5f8fd;
+  color: #435b7c;
+  text-align: left;
+}
+
+.m8-table td {
+  padding: 9px 8px;
+  border-top: 1px solid #eaf0f7;
+  vertical-align: middle;
+}
+
+.m8-table tr:hover td {
+  background: #f7faff;
+}
+
+.m8-table .m8-textlink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #136ed3;
+}
+
+.m8-property-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.m8-property-cell > span,
+.m8-property-cell > strong {
+  overflow-wrap: anywhere;
+}
+
+/* Status badges */
+
+.m8-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #edf1f7;
+  color: #546b8d;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.m8-badge.draft {
+  background: #fff1d9;
+  color: #95620e;
+}
+
+.m8-badge.sent {
+  background: #e4f0ff;
+  color: #1565c0;
+}
+
+.m8-badge.approved {
+  background: #def6e9;
+  color: #067a50;
+}
+
+.m8-badge.declined {
+  background: #ffe2e7;
+  color: #b3203d;
+}
+
+/* Pagination */
+
+.m8-pages {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 10px 0;
+}
+
+.m8-pages span {
+  margin-right: auto;
+  color: #7183a0;
+}
+
+/* =========================================================
+   SHARED CARDS
+   ========================================================= */
+
+.m8-aside,
+.m8-card,
+.m8-proposal {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #dfe7f3;
+  border-radius: 9px;
+}
+
+.m8-aside {
+  padding: 14px;
+  align-self: start;
+}
+
+.m8-aside h3,
+.m8-card h3 {
+  margin: 0 0 11px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8edf6;
+  color: #0c244d;
+  font-size: 12px;
+}
+
+.m8-aside p {
+  color: #637999;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.m8-aside button {
+  width: 100%;
+  margin: 7px 0;
+}
+
+.m8-aside small {
+  display: block;
+  color: #7288a6;
+  line-height: 1.4;
+}
+
+.m8-summary-property {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.m8-summary-property > div:last-child {
+  min-width: 0;
+}
+
+.m8-error {
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: #fff0f3;
+  color: #b5213d;
+}
+
+/* =========================================================
+   ESTIMATE BUILDER
+   ========================================================= */
+
+.m8-formlayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 0.95fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.m8-mainform,
+.m8-editaside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.m8-card {
+  padding: 14px;
+}
+
+.m8-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m8-card h3 em {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #146eee;
+  color: #fff;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.m8-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.m8-card > label {
+  display: block;
+  margin: 10px 0;
+}
+
+/* Step navigation */
+
+.m8-stepbar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #dfe7f3;
+  border-radius: 8px;
+}
+
+.m8-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: #324a6e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.m8-step b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #e6eefb;
+  color: #1b5fb0;
+}
+
+.m8-step:first-child b {
+  background: #0f72f0;
+  color: #fff;
+}
+
+/* Materials and Labor */
+
+.m8-itemhead {
+  color: #6d81a2;
+  font-size: 10px;
+}
+
+.m8-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+.m8-item {
+  display: grid;
+  grid-template-columns:
+    minmax(155px, 2fr)
+    minmax(100px, 1.2fr)
+    minmax(90px, 1fr)
+    79px
+    88px
+    89px
+    32px;
+  align-items: end;
+  gap: 7px;
+  min-width: 740px;
+  padding: 10px;
+  background: #f9fbfe;
+  border: 1px solid #e7eef8;
+  border-radius: 7px;
+}
+
+.m8-item label {
+  min-width: 0;
+  font-size: 10px;
+}
+
+.m8-item label input,
+.m8-item label select {
+  padding: 8px 5px;
+}
+
+.m8-line-total {
+  padding-bottom: 9px;
+  color: #12335e;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.m8-item > button {
+  margin-bottom: 1px;
+  padding: 7px;
+}
+
+/* Estimate totals */
+
+.m8-sumrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf1f8;
+}
+
+.m8-sumrow span {
+  color: #657994;
+}
+
+.m8-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin: 10px 0;
+  padding: 11px;
+  border-radius: 6px;
+  background: #e8f2ff;
+  color: #103f8c;
+  font-weight: 800;
+}
+
+.m8-total strong {
+  font-size: 18px;
+}
+
+/* =========================================================
+   PHOTO DISPLAY MODE
+   Directory + Summary + Proposal
+   ========================================================= */
+
+.m8-photo-display {
+  flex: none;
+  width: 48px;
+}
+
+.m8-photo-display .m8-property-image {
+  width: 48px;
+  height: 48px;
+}
+
+.m8-summary-property .m8-photo-display {
+  width: 72px;
+}
+
+.m8-summary-property .m8-photo-display .m8-property-image {
+  width: 72px;
+  height: 72px;
+}
+
+.m8-property-image {
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #dce7f5;
+  border-radius: 8px;
+  background: #eef4fc;
+}
+
+.m8-property-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m8-property-image-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #7092b9;
+}
+
+/* =========================================================
+   PHOTO MANAGEMENT MODE
+   Only inside Create/Edit Estimate
+   ========================================================= */
+
+.m8-photo-estimate-section {
+  margin-top: 15px;
+  padding: 14px;
+  border: 1px solid #e0e9f6;
+  border-radius: 9px;
+  background: #f8fbff;
+}
+
+.m8-photo-estimate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.m8-photo-estimate-head strong {
+  color: #17365c;
+  font-size: 12px;
+}
+
+.m8-photo-estimate-head span {
+  color: #768ba5;
+  font-size: 10px;
+}
+
+.m8-photo-manage {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.m8-photo-manage .m8-property-image {
+  width: 150px;
+  height: 112px;
+  border-radius: 9px;
+  background: #eaf2ff;
+}
+
+.m8-photo-manage .m8-property-image-placeholder {
+  color: #6e94c4;
+}
+
+.m8-photo-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.m8-photo-controls > strong {
+  color: #16365e;
+  font-size: 12px;
+}
+
+.m8-photo-help {
+  margin: 0;
+  color: #7488a3;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.m8-photo-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.m8-photo-actions button,
+.m8-photo-upload-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 8px 12px;
+  border: 1px solid #d6e4f5;
+  border-radius: 7px;
+  background: #fff;
+  color: #1859a5;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.m8-photo-upload-label {
+  position: relative;
+  overflow: hidden;
+}
+
+.m8-photo-upload-label input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.m8-photo-selection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.m8-photo-selection span {
+  display: block;
+  max-width: 220px;
+  overflow: hidden;
+  color: #536d90;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m8-photo-selection .m8-photo-save {
+  border-color: #cb0d27;
+  background: #cb0d27;
+  color: #fff;
+}
+
+.m8-photo-success {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #137947;
+  font-size: 11px;
+}
+
+.m8-photo-error {
+  margin: 0;
+  color: #b42339;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   PROPOSAL PREVIEW
+   ========================================================= */
+
+.m8-proposallayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  align-items: start;
+  gap: 12px;
+}
+
+.m8-proposal {
+  padding: 16px;
+}
+
+.m8-proposalhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #d00f29;
+}
+
+.m8-proposalhead img {
+  width: 110px;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+.m8-proposalhead h2 {
+  margin: 0;
+  color: #0b2350;
+  font-size: 18px;
+}
+
+.m8-proposalhead p {
+  margin: 3px 0;
+  color: #7185a2;
+  font-size: 10px;
+}
+
+.m8-proposaltop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.m8-proposaltop section {
+  padding: 12px;
+  background: #f8faff;
+  border: 1px solid #e3eaf5;
+  border-radius: 7px;
+}
+
+.m8-proposal section {
+  padding: 9px 0;
+}
+
+.m8-proposal section h3 {
+  margin: 0 0 7px;
+  color: #123b6b;
+  font-size: 12px;
+}
+
+.m8-proposal p {
+  color: #425a7d;
+  font-size: 11px;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.m8-proposalbottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.9fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.m8-proposalbottom > section {
+  padding: 11px;
+  border: 1px solid #e0e8f5;
+  border-radius: 8px;
+}
+
+.m8-proposal .m8-table table {
+  min-width: 620px;
+}
+
+.m8-proposal .m8-table td {
+  padding: 8px;
+}
+
+.m8-totals {
+  min-width: 0;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+@media (min-width: 1550px) {
+  .m8-stats {
+    grid-template-columns:
+      repeat(6, minmax(0, 1fr));
+  }
+
+  .m8-stat {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .m8-stat svg {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+  }
+
+  .m8-stat strong {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1150px) {
+  .m8-listlayout,
+  .m8-formlayout,
+  .m8-proposallayout {
+    grid-template-columns: 1fr;
+  }
+
+  .m8-aside {
+    width: 100%;
+  }
+
+  .m8-stats {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .m8-page {
+    padding: 11px;
+  }
+
+  .m8-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .m8-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .m8-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .m8-toolbar > label.m8-search {
+    flex-basis: 100%;
+  }
+
+  .m8-toolbar > select {
+    flex: 1;
+    max-width: none;
+  }
+
+  .m8-fields,
+  .m8-proposaltop,
+  .m8-proposalbottom {
+    grid-template-columns: 1fr;
+  }
+
+  .m8-stepbar {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .m8-photo-manage {
+    grid-template-columns: 1fr;
+  }
+
+  .m8-photo-manage .m8-property-image {
+    width: 100%;
+    height: 155px;
+  }
+
+  .m8-photo-actions {
+    width: 100%;
+  }
+
+  .m8-photo-actions button,
+  .m8-photo-upload-label {
+    flex: 1;
+  }
+}
+
+@media print {
+  .m8-page {
+    background: white;
+    padding: 0;
+  }
+
+  .m8-header,
+  .m8-aside {
+    display: none;
+  }
+
+  .m8-proposallayout {
+    display: block;
+  }
+
+  .m8-proposal {
+    border: 0;
+    padding: 0;
+  }
+}
+
+
+/* Module 8 — Shared Property Gallery integration */
+
+.m8-photo-controls > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.m8-photo-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #edf5ff;
+  border: 1px solid #dbe8fa;
+  border-radius: 7px;
+  color: #2862a5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.m8-photo-manage .m8-photo-controls {
+  min-width: 0;
+}
+
+.m8-photo-display .m8-photo-controls {
+  display: none;
+}
+
+
+
+
+
+
+
+/* =====================================================
+   MODULE 8 — ESTIMATE DIRECTORY RIGHT SIDEBAR
+   ===================================================== */
+
+.m8-directory-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.m8-side-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #dfe7f3;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.m8-side-card h3 {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e9eef6;
+  color: #102449;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.m8-side-card .m8-summary-property {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.m8-summary-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.m8-summary-details strong {
+  color: #12284b;
+  font-size: 11px;
+}
+
+.m8-summary-details p {
+  margin: 5px 0 8px;
+  color: #6e81a0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.m8-side-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 14px;
+}
+
+.m8-side-info > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m8-side-info span {
+  color: #7185a1;
+  font-size: 10px;
+}
+
+.m8-side-info strong {
+  color: #11294b;
+  font-size: 10px;
+  text-align: right;
+}
+
+.m8-page .m8-side-mainbutton {
+  width: 100%;
+  min-height: 37px;
+  margin: 0;
+}
+
+.m8-quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.m8-page .m8-quick-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 37px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #d9e5f3;
+  border-radius: 7px;
+  background: #fff;
+  color: #17345d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.m8-quick-actions button svg {
+  flex: none;
+  color: #2765b0;
+}
+
+.m8-page .m8-quick-actions .m8-quick-delete {
+  color: #cf1834;
+}
+
+.m8-quick-delete svg {
+  color: #cf1834 !important;
+}
+
+.m8-quick-note {
+  margin: 10px 0 0;
+  color: #7a8ba5;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.m8-side-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m8-side-heading h3 svg {
+  color: #176ce0;
+}
+
+.m8-activity-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 5px 0 5px 5px;
+}
+
+.m8-activity-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+}
+
+.m8-activity-marker {
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #3686f6;
+}
+
+.m8-activity-marker.created {
+  background: #13b96c;
+}
+
+.m8-activity-marker.approved {
+  background: #13a66a;
+}
+
+.m8-activity-marker.declined {
+  background: #e84560;
+}
+
+.m8-activity-marker.updated {
+  background: #4387ef;
+}
+
+.m8-activity-row strong {
+  display: block;
+  color: #15315b;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-transform: capitalize;
+}
+
+.m8-activity-row small {
+  display: block;
+  margin-top: 3px;
+  color: #7c8da8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.m8-activity-scope {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #edf1f7;
+  color: #8292aa;
+  font-size: 10px;
+}
+
+.m8-side-empty {
+  color: #7688a2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Keep list, summary, and actions in a single
+   right-side column on desktop. */
+
+@media (max-width: 1150px) {
+  .m8-directory-sidebar {
+    display: grid;
+    grid-template-columns:
+      repeat(auto-fit, minmax(230px, 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 650px) {
+  .m8-directory-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+
+
+
+/* Module 8 — Select estimate from directory */
+
+.m8-page .m8-customer-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: #14375f;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: left;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.m8-page .m8-customer-select:hover {
+  color: #1267d8;
+  text-decoration: underline;
+}
+
+.m8-page .m8-customer-select:focus-visible {
+  outline: 2px solid #337dff;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.m8-table tbody tr.m8-selected-estimate-row td {
+  background: #eef5ff;
+}
+
+.m8-table tbody tr.m8-selected-estimate-row td:first-child {
+  box-shadow: inset 3px 0 0 #1671e8;
+}
+
+.m8-table tbody tr.m8-selected-estimate-row:hover td {
+  background: #e8f2ff;
+}

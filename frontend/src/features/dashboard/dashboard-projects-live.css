@@ -1,0 +1,166 @@
+
+/* Module 10 — Live Dashboard Projects Widget */
+
+.cbr-projects-dash {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cbr-projects-dash-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cbr-projects-dash-item {
+  display: grid;
+  grid-template-columns:
+    minmax(108px, 1.2fr)
+    minmax(90px, 1fr)
+    minmax(74px, 0.7fr)
+    88px;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid #e8eef5;
+  text-align: left;
+  background: transparent;
+  color: #142747;
+  cursor: pointer;
+  font: inherit;
+}
+
+.cbr-projects-dash-item:hover {
+  background: #f0f6ff;
+}
+
+.cbr-projects-dash-item:focus-visible,
+.cbr-projects-dash-footer button:focus-visible {
+  outline: 2px solid #1479e8;
+  outline-offset: -2px;
+}
+
+.cbr-projects-dash-identity,
+.cbr-projects-dash-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cbr-projects-dash-identity strong {
+  font-size: 11px;
+  color: #0c2b58;
+}
+
+.cbr-projects-dash-identity small,
+.cbr-projects-dash-address {
+  font-size: 10px;
+  color: #596e91;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.cbr-projects-dash-stage {
+  font-size: 10px;
+  font-weight: 650;
+  color: #116147;
+  white-space: nowrap;
+}
+
+.cbr-projects-dash-progress {
+  flex-direction: row;
+  align-items: center;
+}
+
+.cbr-projects-dash-progress small {
+  font-size: 10px;
+  color: #536989;
+  min-width: 28px;
+  text-align: right;
+}
+
+.cbr-projects-dash-bar {
+  height: 6px;
+  border-radius: 20px;
+  flex: 1;
+  min-width: 28px;
+  overflow: hidden;
+  background: #e6eef6;
+}
+
+.cbr-projects-dash-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #0aae70;
+}
+
+.cbr-projects-dash-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 0;
+}
+
+.cbr-projects-dash-footer > span {
+  color: #7485a1;
+  font-size: 10px;
+}
+
+.cbr-projects-dash-footer button,
+.cbr-projects-dash-empty button {
+  border: 0;
+  background: transparent;
+  padding: 3px;
+  font-weight: 650;
+  color: #1469c4;
+  font-size: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cbr-projects-dash-empty {
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: #667a9a;
+  font-size: 12px;
+}
+
+@media (max-width: 1050px) {
+  .cbr-projects-dash-item {
+    grid-template-columns:
+      minmax(110px, 1fr)
+      minmax(78px, 1fr)
+      72px;
+  }
+
+  .cbr-projects-dash-stage {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .cbr-projects-dash-item {
+    grid-template-columns: minmax(90px, 1fr) 86px;
+  }
+
+  .cbr-projects-dash-address {
+    display: none;
+  }
+}

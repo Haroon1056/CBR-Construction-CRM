@@ -1,0 +1,38 @@
+/* Module 6E time-grid and scheduler refinements; append to the existing appointments.css */
+.m6-hourly{background:#fff;border:1px solid #dbe6f3;border-radius:10px;min-width:0;overflow:hidden;}
+.m6-hourly-scroller{overflow-x:auto;overflow-y:auto;max-height:calc(100dvh - 352px);min-height:320px;scrollbar-color:#c7d5e7 transparent;}
+.m6-hourly-head,.m6-hourly-body{display:grid;min-width:790px;}
+.m6-hourly-head{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #dce5f2;}
+.m6-hourly-date,.m6-hourly-timehead{padding:9px 5px;border-right:1px solid #e5ecf5;text-align:center;display:flex;flex-direction:column;gap:2px;color:#536d8e;}
+.m6-hourly-date strong{font-size:12px;color:#142d52;}.m6-hourly-date.today{background:#eaf4ff}.m6-hourly-date.today strong{color:#086de1}
+.m6-hourly-timehead{font-size:10px;justify-content:center;font-weight:700}
+.m6-hourly-times{position:relative;background:#fbfcff;border-right:1px solid #dbe5f1}
+.m6-hourly-times>div{position:absolute;transform:translateY(-8px);width:100%;font-size:10px;text-align:center;color:#7389a4}
+.m6-hourly-times>div:first-child{transform:translateY(2px)}
+.m6-hourly-col{position:relative;border-right:1px solid #e5ecf5;background:repeating-linear-gradient(to bottom,#fff 0,#fff 65px,#e8eef6 65px,#e8eef6 66px)}
+.m6-hourly-col.today{background:repeating-linear-gradient(to bottom,#f2f8ff 0,#f2f8ff 65px,#dceaf9 65px,#dceaf9 66px)}
+.m6-hourly-slot{position:absolute;left:0;width:100%;border:0;background:transparent;z-index:1;cursor:crosshair}
+.m6-hourly-slot:hover:enabled{background:#dcecff77}
+.m6-hourly-event{position:absolute;left:3px;right:3px;width:calc(100% - 6px);z-index:2;border-radius:6px;padding:4px 6px;text-align:left;overflow:hidden;display:flex;flex-direction:column;gap:2px;font-size:10px;border:1px solid #cadcf6;border-left:3px solid #0875ea;background:#e8f3ff;color:#133e71}
+.m6-hourly-event b,.m6-hourly-event strong,.m6-hourly-event span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
+.m6-hourly-event.orange{background:#fff0e1;border-color:#f5d7b9;border-left-color:#f58516;color:#78431a}.m6-hourly-event.green{background:#e5f8ec;border-color:#bae9ce;border-left-color:#0f9d58;color:#125a38}
+.m6-hourly-event.purple,.m6-hourly-event.violet{background:#f1eaff;border-color:#e1d4fa;border-left-color:#8547d9;color:#563284}.m6-hourly-event.gray{background:#edf1f5;border-color:#d7e0e9;border-left-color:#64748b}
+.m6-hourly-event.chosen{outline:2px solid #115fc7;z-index:3}
+.m6-hourly-note{margin:0;padding:8px 11px;color:#6b7f99;font-size:10px;border-top:1px solid #edf0f7}
+.m6-modal .m6-form-scroll{grid-template-columns:minmax(0,1fr) 260px;align-items:start;gap:10px}
+.m6-modal .m6-form-group,.m6-modal .m6-form-note,.m6-modal .m6-error{grid-column:1}
+.m6-modal .m6-live-summary{grid-column:2;grid-row:1/span 7;position:sticky;top:0;border:1px solid #dbe5f2;border-radius:10px;padding:14px;background:#f9fbff;display:flex;flex-direction:column;gap:11px;min-width:0}
+.m6-live-summary h3{font-size:14px;font-weight:800;margin:0;padding-bottom:9px;border-bottom:1px solid #e1e8f2}
+.m6-live-summary .m6-summary-row{display:flex;flex-direction:column;gap:3px;border-bottom:1px solid #e8edf5;padding-bottom:9px;overflow-wrap:anywhere}
+.m6-live-summary .m6-summary-row small{color:#6e839e;font-size:10px}.m6-live-summary .m6-summary-row strong{font-size:12px;color:#102b50}
+@media(max-width:850px){.m6-modal .m6-form-scroll{grid-template-columns:1fr}.m6-modal .m6-live-summary{grid-column:1;grid-row:auto;position:static;order:0}}
+@media(max-width:650px){.m6-hourly-head,.m6-hourly-body{min-width:750px}.m6-hourly-scroller{max-height:480px}}
+
+/* Clean event cards: keep actions within their own column. */
+.m6-hourly-event{box-sizing:border-box;min-width:0;min-height:27px;box-shadow:0 1px 2px rgba(17,43,77,.05);transition:filter .15s,box-shadow .15s;outline-offset:-2px}
+.m6-hourly-event:hover{z-index:4;filter:saturate(1.08);box-shadow:0 2px 8px rgba(16,48,88,.12)}
+.m6-hourly-event strong{font-size:11px;line-height:1.25;font-weight:750}
+.m6-hourly-event b{font-size:10px;line-height:1.2}
+.m6-hourly-event span{font-size:10px;line-height:1.2;opacity:.85}
+.m6-hourly-col{min-width:0}
+.m6-hourly-scroller{scrollbar-gutter:stable}

@@ -1,0 +1,302 @@
+
+/*
+ * CBR Construction CRM
+ * Dashboard Today's Schedule — RoofPro-style layout
+ *
+ * Scoped CSS: affects only this widget.
+ */
+
+.cbr-today-schedule {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  color: #0a1e40;
+  background: #fff;
+  font-family: inherit;
+}
+
+.cbr-schedule-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #c4d0e1 transparent;
+}
+
+.cbr-schedule-rows {
+  display: flex;
+  flex-direction: column;
+  padding: 1px 1px 3px;
+}
+
+.cbr-schedule-row {
+  display: grid;
+  grid-template-columns: 53px 27px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  min-height: 47px;
+  padding: 6px 5px;
+  border-bottom: 1px solid #edf1f6;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.cbr-schedule-row:last-child {
+  border-bottom: 0;
+}
+
+.cbr-schedule-row:hover {
+  background: #f4f8ff;
+}
+
+.cbr-schedule-row:focus-visible {
+  outline: 2px solid #2674e7;
+  outline-offset: -2px;
+}
+
+.cbr-schedule-row-time {
+  white-space: nowrap;
+  color: #526580;
+  font-size: 9px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.15px;
+}
+
+.cbr-schedule-row-icon {
+  width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  flex: 0 0 auto;
+  color: white;
+}
+
+.cbr-schedule-row-icon.blue {
+  background: #3488f5;
+}
+
+.cbr-schedule-row-icon.orange {
+  background: #f28b21;
+}
+
+.cbr-schedule-row-icon.green {
+  background: #1fb67a;
+}
+
+.cbr-schedule-row-icon.purple {
+  background: #7355e9;
+}
+
+.cbr-schedule-row-icon.violet {
+  background: #a15ce5;
+}
+
+.cbr-schedule-row-icon.slate {
+  background: #677e9e;
+}
+
+.cbr-schedule-row-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.cbr-schedule-row-details strong {
+  display: block;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #10254a;
+  font-weight: 750;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cbr-schedule-row-details small {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #7183a0;
+  font-size: 9px;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.cbr-schedule-row-details small svg {
+  flex-shrink: 0;
+}
+
+.cbr-schedule-row-details small span {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cbr-schedule-view-all {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: calc(100% - 12px);
+  min-height: 27px;
+  margin: 4px 6px 5px;
+  border: 1px solid #e3e9f2;
+  border-radius: 5px;
+  color: #315175;
+  background: #f8fafc;
+  font-size: 10px;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.cbr-schedule-view-all:hover {
+  background: #eff5ff;
+  color: #0866d8;
+}
+
+.cbr-schedule-view-all:focus-visible {
+  outline: 2px solid #2674e7;
+  outline-offset: 2px;
+}
+
+.cbr-schedule-empty {
+  height: 100%;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  color: #8192ad;
+  padding: 12px 8px;
+}
+
+.cbr-schedule-empty strong {
+  font-size: 11px;
+  color: #20395e;
+}
+
+.cbr-schedule-empty span {
+  font-size: 10px;
+}
+
+.cbr-schedule-error {
+  padding: 14px 8px;
+  color: #bf2139;
+  font-size: 11px;
+  text-align: center;
+}
+
+.cbr-schedule-loading {
+  padding: 6px;
+}
+
+.cbr-schedule-skeleton {
+  display: grid;
+  grid-template-columns: 45px 27px 1fr;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+}
+
+.cbr-schedule-skeleton > span {
+  width: 38px;
+  height: 9px;
+  border-radius: 4px;
+  background: #eaf0fa;
+}
+
+.cbr-schedule-skeleton > i {
+  height: 27px;
+  border-radius: 6px;
+  background: #eaf0fa;
+}
+
+.cbr-schedule-skeleton > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cbr-schedule-skeleton b {
+  height: 9px;
+  width: 80%;
+  background: #eaf0fa;
+  border-radius: 4px;
+}
+
+.cbr-schedule-skeleton small {
+  height: 7px;
+  width: 58%;
+  background: #eaf0fa;
+  border-radius: 4px;
+}
+
+.cbr-schedule-limit {
+  color: #8a5e15;
+  font-size: 9px;
+  padding: 3px 8px;
+  text-align: center;
+}
+
+/* Compact desktop dashboard */
+@media (max-width: 1450px) {
+  .cbr-schedule-row {
+    grid-template-columns: 48px 25px minmax(0, 1fr);
+    gap: 5px;
+    padding: 5px 3px;
+    min-height: 43px;
+  }
+
+  .cbr-schedule-row-icon {
+    height: 25px;
+    width: 25px;
+  }
+
+  .cbr-schedule-row-time {
+    font-size: 8.5px;
+  }
+}
+
+@media (max-width: 650px) {
+  .cbr-schedule-row {
+    grid-template-columns: 65px 30px minmax(0, 1fr);
+    gap: 9px;
+    min-height: 53px;
+  }
+
+  .cbr-schedule-row-time {
+    font-size: 10px;
+  }
+
+  .cbr-schedule-row-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .cbr-schedule-row-details strong {
+    font-size: 11px;
+  }
+
+  .cbr-schedule-row-details small {
+    font-size: 10px;
+  }
+}

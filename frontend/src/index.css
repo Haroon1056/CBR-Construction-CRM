@@ -1,0 +1,65 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #102743;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.auth-background {
+  background:
+    radial-gradient(circle at 85% 12%, #23517b 0%, transparent 42%),
+    linear-gradient(145deg, #102743 0%, #0d1d32 100%);
+}
+
+.auth-field {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #dce4ee;
+  border-radius: 10px;
+  background: #fff;
+  padding: 0 14px;
+  color: #102743;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.auth-field:focus {
+  border-color: #2874d0;
+  box-shadow: 0 0 0 3px rgb(40 116 208 / 11%);
+}
+
+.auth-field::placeholder {
+  color: #94a3b8;
+}

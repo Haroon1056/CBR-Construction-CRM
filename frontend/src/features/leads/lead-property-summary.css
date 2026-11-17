@@ -1,0 +1,71 @@
+/* Module 3A: show the designated private property photo in both Lead Details views.
+   Scoped to these two record presentations only; does NOT affect the Leads table,
+   Add/Edit Lead form, Sales Pipeline layout or the global CRM shell. */
+.cbr-leads-root .cbr-record-property-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 108px) minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+.cbr-leads-root .cbr-record-property-layout--drawer {
+  grid-template-columns: minmax(0, 98px) minmax(0, 1fr);
+  gap: 9px;
+  padding-top: 6px;
+}
+.cbr-leads-root .cbr-record-property-photo {
+  margin: 0;
+  width: 100%;
+  height: 87px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dce6f3;
+  border-radius: 7px;
+  background: #eaf1fa;
+}
+.cbr-leads-root .cbr-record-property-layout--drawer .cbr-record-property-photo {height: 80px;}
+.cbr-leads-root .cbr-record-property-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cbr-leads-root .cbr-record-property-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  color: #7691b4;
+  text-align: center;
+}
+.cbr-leads-root .cbr-record-property-placeholder small {font-size: 9px; line-height: 1.25;}
+.cbr-leads-root .cbr-record-property-information {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  color: #162c4b;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.cbr-leads-root .cbr-record-property-information strong {font-size: 11px; font-weight: 750;}
+.cbr-leads-root .cbr-record-property-information small {font-size: 10px; color: #607797;}
+.cbr-leads-root .cbr-record-property-information a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 650;
+  margin-top: 3px;
+  color: #0863d8;
+}
+@media (max-width: 390px) {
+  .cbr-leads-root .cbr-record-property-layout {grid-template-columns: 85px minmax(0,1fr);gap: 7px;}
+  .cbr-leads-root .cbr-record-property-layout--drawer {grid-template-columns: 85px minmax(0,1fr);}
+}

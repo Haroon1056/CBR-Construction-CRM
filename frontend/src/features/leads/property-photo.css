@@ -1,0 +1,14 @@
+/* Module 3A property photo in Lead Property Information; no global table changes. */
+.cbr-leads-root .cbr-property-photo-field{display:flex;flex-direction:column;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid #e8eef6;min-width:0}
+.cbr-leads-root .cbr-property-photo-title{display:flex;align-items:center;gap:5px;color:#102e52;font-size:11px}
+.cbr-leads-root .cbr-property-photo-title svg{color:#246fe5}
+.cbr-leads-root .cbr-property-photo-title span{color:#7e90a8;font-size:10px;font-weight:400;margin-left:6px}
+.cbr-leads-root .cbr-property-photo-controls{display:flex;align-items:center;gap:10px;min-width:0}
+.cbr-leads-root .cbr-property-photo-preview{width:140px;height:82px;flex:none;border:1px dashed #c6d5ea;background:#edf3fa;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#8ca0b8}
+.cbr-leads-root .cbr-property-photo-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.cbr-leads-root .cbr-property-photo-preview small{font-size:9px}
+.cbr-leads-root .cbr-property-photo-commands{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;min-width:0}
+.cbr-leads-root .cbr-property-photo-commands button{height:29px;padding:0 8px;font-size:10px}
+.cbr-leads-root .cbr-property-photo-commands>small{width:100%;color:#778ba4;font-size:9px}
+.cbr-leads-root .cbr-property-photo-remove{border:1px solid #e4ccd1;border-radius:5px;background:#fff;color:#a63849;display:flex;align-items:center;gap:3px;cursor:pointer}
+@media(max-width:680px){.cbr-leads-root .cbr-property-photo-controls{align-items:flex-start}.cbr-leads-root .cbr-property-photo-preview{width:108px;height:78px}}

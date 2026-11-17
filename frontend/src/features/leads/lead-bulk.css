@@ -1,0 +1,96 @@
+/* Module 2D3: scoped compact selection toolbar, no global shell changes. */
+.cbr-leads-root .cbr-bulk-wrap{display:grid;gap:5px;flex-shrink:0}
+.cbr-leads-root .cbr-bulk-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px 10px;border:1px solid #bad3fa;background:#eef5ff;border-radius:8px;color:#25446a}
+.cbr-leads-root .cbr-bulk-count{display:flex;align-items:center;gap:6px;font-weight:750;white-space:nowrap;margin-right:auto}
+.cbr-leads-root .cbr-bulk-count small{font-weight:450;font-size:10px;color:#6782a3}
+.cbr-leads-root .cbr-bulk-label{display:flex;align-items:center;gap:5px}
+.cbr-leads-root .cbr-bulk-bar select{height:30px;min-width:120px;max-width:190px;border:1px solid #cbdaf0;background:#fff;border-radius:6px;padding:0 6px;color:#23456b;font-size:11px}
+.cbr-leads-root .cbr-bulk-apply{display:inline-flex;align-items:center;gap:5px;background:#0d62db;border:1px solid #0d62db;color:#fff;border-radius:6px;padding:0 10px;height:30px;font-size:11px;font-weight:700}
+.cbr-leads-root .cbr-bulk-clear{height:30px;width:30px;display:grid;place-items:center;border:1px solid #cbdaf0;background:#fff;color:#335477;border-radius:6px}
+.cbr-leads-root .cbr-bulk-error{font-size:11px;color:#a1122f;background:#fff0f2;border:1px solid #f3bdc7;padding:6px 10px;border-radius:6px}
+.cbr-leads-root .cbr-bulk-select-cell{width:35px;min-width:35px;max-width:35px;text-align:center;padding:8px 6px!important}
+.cbr-leads-root .cbr-bulk-select-cell input{appearance:auto;accent-color:#1663d8;width:14px;height:14px;vertical-align:middle;cursor:pointer}
+.cbr-leads-root .cbr-lead-table tr.cbr-bulk-selected-row{background:#eff5ff}
+.cbr-leads-root .cbr-bulk-notice{margin:0;padding:6px 9px;border:1px solid #bddac8;background:#f0fcf3;color:#1b7544;border-radius:6px;font-size:11px;flex-shrink:0}
+@media(max-width:780px){.cbr-leads-root .cbr-bulk-count{margin-right:0;width:100%}.cbr-leads-root .cbr-bulk-bar select{max-width:none;flex:1}}
+
+/* Module 2D3 table correction, 2026-10-22.
+   The compact Leads table formerly had nine columns. Bulk selection inserted
+   a new first column; old nth-child widths (17% for the first cell) were
+   then applied to the checkbox column. Restore all ten columns explicitly.
+   These rules are more specific than leads.css so bundler CSS import order
+   does not matter. No global layout or component JSX changes required. */
+@media (min-width:781px) {
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) {
+    width:100%;
+    min-width:0;
+    table-layout:fixed;
+  }
+  /* Checkbox | Name | Contact | Location | Service | Source | Status |
+     Assigned | Date | Actions. Percentages total 100. */
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(1) {width:3%}
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(2) {width:18%}
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(3) {width:17%}
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(4) {width:11%}
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(5) {width:10%}
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(6) {width:8.5%}
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(7) {width:10.5%}
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(8) {width:10%}
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(9) {width:7.5%}
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(10){width:4.5%}
+  /* Keep the last Actions icon fully visible and clickable. */
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(10){padding-left:3px;padding-right:3px;text-align:center}
+}
+
+/* Compact selection column at all sizes. Strong specificity overrides the
+   former first-column width assignment, even with existing leads.css rules. */
+.cbr-leads-root .cbr-lead-content .cbr-lead-table tr > .cbr-bulk-select-cell {
+  width:28px!important;
+  min-width:28px!important;
+  max-width:28px!important;
+  padding:0 3px!important;
+  text-align:center!important;
+  vertical-align:middle;
+}
+.cbr-leads-root .cbr-lead-content .cbr-lead-table .cbr-bulk-select-cell input[type="checkbox"] {
+  display:inline-block;
+  appearance:auto;
+  margin:0;
+  width:13px;
+  height:13px;
+  vertical-align:middle;
+  accent-color:#1663d8;
+}
+
+/* Prior compact CSS hides Location, Source and Date when the lead-preview
+   drawer is open. Its 9-column indices must be shifted +1 for selection. */
+@media (min-width:781px) and (max-width:1450px) {
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(3),
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(5),
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(8) {
+    display:table-cell;
+  }
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(4),
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(6),
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(9) {
+    display:none;
+  }
+  /* Visible: checkbox, name, contact, service, status, assignment, action. */
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(1) {width:4%}
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(2) {width:24%}
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(3) {width:25%}
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(5) {width:15%}
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(7) {width:14%}
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(8) {width:13%}
+  .cbr-leads-root .cbr-lead-content:has(> .cbr-lead-drawer) .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(10){width:5%}
+}
+
+/* Mobile keeps its deliberate horizontal-scroll table, but the selection
+   strip must never consume a full 17%-width data column. */
+@media(max-width:780px) {
+  .cbr-leads-root .cbr-lead-content .cbr-lead-table:has(.cbr-bulk-select-cell) tr > :nth-child(1) {
+    width:28px!important;
+    min-width:28px!important;
+    max-width:28px!important;
+  }
+}
